@@ -18,7 +18,7 @@ public class CheatStyleClickGUIClient implements ClientModInitializer {
 			Identifier.fromNamespaceAndPath("cheat-style-click-gui", "main")
 		);
 
-		openGuiKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
+		openGuiKey = KeyMappingHelper.registerKeyBinding(new KeyMapping(
 			"key.cheat-style-click-gui.open_gui",
 			InputConstants.Type.KEYSYM,
 			GLFW.GLFW_KEY_RIGHT_SHIFT,
@@ -27,9 +27,8 @@ public class CheatStyleClickGUIClient implements ClientModInitializer {
 
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			while (openGuiKey.consumeClick()) {
-				if (client.player != null && client.screen == null) {
-					// Tymczasowy test otwierania ekranu po wciśnięciu klawisza:
-					client.setScreen(new ChatScreen("", false));
+				if (client.player != null && client.gui.screen() == null) {
+					client.gui.setScreen(new ChatScreen("", false));
 				}
 			}
 		});
